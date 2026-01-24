@@ -21,7 +21,7 @@ const Footer = () => {
 	];
 
 	return (
-		<footer className="border-t border-black/5 dark:border-white/10 bg-white dark:bg-gray-950">
+		<footer className="border-t border-black/5 dark:border-white/10">
 			<div className="max-w-[1180px] mx-auto px-4 sm:px-6 py-8">
 				<div className="flex flex-col md:flex-row justify-between items-center gap-8">
 					<div className="flex items-center gap-2">

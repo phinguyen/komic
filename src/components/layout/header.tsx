@@ -21,7 +21,7 @@ const navigationItems = [
 const Header = () => {
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 dark:border-white/10">
-			<div className="bg-white/80 dark:bg-gray-950/80 backdrop-blur-md">
+			<div className="bg-background/80 backdrop-blur-md">
 				<div className="flex h-14 items-center justify-between gap-8 max-w-[1180px] mx-auto px-4 sm:px-6 py-8">
 					<div className="flex items-center justify-between flex-1 gap-8">
 						<Link
