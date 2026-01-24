@@ -3,6 +3,7 @@
 import { Search01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useQuery } from "@tanstack/react-query";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useDebounce } from "react-use";
@@ -94,11 +95,12 @@ export function ComicSearch() {
 									className="flex items-center gap-4 cursor-pointer"
 								>
 									<div className="relative h-12 w-8 overflow-hidden rounded bg-gray-100 dark:bg-gray-800 shrink-0">
-										{/* biome-ignore lint/performance/noImgElement: unknown domain */}
-										<img
+										<Image
 											src={`${process.env.NEXT_PUBLIC_THUMB_URL}/${comic.thumb_url}`}
 											alt={comic.name}
-											className="object-cover w-full h-full"
+											fill
+											sizes="32px"
+											className="object-cover"
 										/>
 									</div>
 									<div className="flex flex-col min-w-0 flex-1">

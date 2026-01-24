@@ -14,7 +14,7 @@ export default async function RootLayout({
 	const theme = await getTheme();
 	const className = getClassName(theme);
 	return (
-		<html lang="en" className={className}>
+		<html lang="en" className={className} suppressHydrationWarning>
 			<body>
 				<RootProviders theme={theme}>
 					{children}

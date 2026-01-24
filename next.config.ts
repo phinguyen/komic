@@ -3,7 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
 	/* config options here */
 	images: {
-		domains: ["img.otruyenapi.com"],
+		remotePatterns: [
+			{
+				protocol: "https",
+				hostname: "img.otruyenapi.com",
+			},
+		],
 	},
 };
 
