@@ -1,21 +1,42 @@
 {
-  "name": "Komic",
-  "short_name": "Komic",
-  "icons": [
-    {
-      "src": "/web-app-manifest-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/web-app-manifest-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
-  "display": "standalone"
+	"name": "Komic - Modern Comic Reader",
+	"short_name": "Komic",
+	"description": "A high-performance, modern comic reader built with Next.js.",
+	"start_url": "/",
+	"display": "standalone",
+	"orientation": "portrait",
+	"theme_color": "#0a0a0a",
+	"background_color": "#0a0a0a",
+	"categories": ["entertainment", "books"],
+	"icons": [
+		{
+			"src": "/web-app-manifest-192x192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "maskable"
+		},
+		{
+			"src": "/web-app-manifest-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		},
+		{
+			"src": "/web-app-manifest-144x144.png",
+			"sizes": "144x144",
+			"type": "image/png"
+		}
+	],
+	"shortcuts": [
+		{
+			"name": "Search Comics",
+			"url": "/?openSearch=true",
+			"description": "Find your favorite comics instantly"
+		},
+		{
+			"name": "Changelog",
+			"url": "/changelog",
+			"description": "See what's new"
+		}
+	]
 }

@@ -3,6 +3,7 @@ import { RootProviders } from "@/components/providers";
 import { heading, sans } from "@/lib/font";
 import { cn } from "@/lib/utils";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "@/components/ui/sonner";
 import { generateRootMetadata } from "@/lib/root-metdata";
 
@@ -20,6 +21,7 @@ export default async function RootLayout({
 					{children}
 					<Toaster />
 				</RootProviders>
+				<Analytics />
 			</body>
 		</html>
 	);

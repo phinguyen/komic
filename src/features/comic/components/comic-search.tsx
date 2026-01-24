@@ -4,7 +4,7 @@ import { Search01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
 import { useDebounce } from "react-use";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +24,13 @@ export function ComicSearch() {
 	const [query, setQuery] = React.useState("");
 	const [debouncedQuery, setDebouncedQuery] = React.useState("");
 	const router = useRouter();
+	const searchParams = useSearchParams();
+
+	React.useEffect(() => {
+		if (searchParams.get("openSearch") === "true") {
+			setOpen(true);
+		}
+	}, [searchParams]);
 
 	useDebounce(
 		() => {

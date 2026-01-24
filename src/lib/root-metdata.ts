@@ -20,9 +20,16 @@ export const generateRootMetadata = async (): Promise<Metadata> => {
 		description: appConfig.description,
 		metadataBase: new URL(appConfig.url),
 		applicationName: appConfig.name,
+		appleWebApp: {
+			title: appConfig.name,
+			statusBarStyle: "default",
+			capable: true,
+		},
+		themeColor: "#0a0a0a",
 		other: {
 			"csrf-token": csrfToken,
 		},
+		manifest: "/manifest.json",
 		openGraph: {
 			url: appConfig.url,
 			siteName: appConfig.name,
@@ -35,8 +42,8 @@ export const generateRootMetadata = async (): Promise<Metadata> => {
 			description: appConfig.description,
 		},
 		icons: {
-			icon: "/images/favicon/favicon.ico",
-			apple: "/images/favicon/apple-touch-icon.png",
+			icon: "/icon1.png",
+			apple: "/apple-icon.png",
 		},
 	};
 };
