@@ -1,9 +1,24 @@
+import type { Metadata } from "next";
+import { fetchComicDetail } from "@/features/comic/api/comic";
 import ComicDetail from "@/features/comic/components/comic-detail";
 
 interface PageProps {
 	params: Promise<{
 		slug: string;
 	}>;
+}
+
+export async function generateMetadata({
+	params,
+}: PageProps): Promise<Metadata> {
+	const { slug } = await params;
+	const comicResponse = await fetchComicDetail(slug);
+	const comic = comicResponse.data.item;
+
+	return {
+		title: `${comic.name}`,
+		description: `Read ${comic.name} on Komic. ${comic.content?.substring(0, 150)}...`,
+	};
 }
 
 export default async function ComicPage({ params }: PageProps) {

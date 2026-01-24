@@ -1,9 +1,24 @@
+import type { Metadata } from "next";
+import { fetchComicsByGenre } from "@/features/genre/api/genre";
 import GenreDetail from "@/features/genre/components/genre-detail";
 
 interface PageProps {
 	params: Promise<{
 		slug: string;
 	}>;
+}
+
+export async function generateMetadata({
+	params,
+}: PageProps): Promise<Metadata> {
+	const { slug } = await params;
+	const data = await fetchComicsByGenre({ slug, pageParam: 1 });
+	const genreName = data.data.titlePage || slug;
+
+	return {
+		title: `${genreName} Comics`,
+		description: `Browse ${genreName.toLowerCase()} comics on Komic.`,
+	};
 }
 
 export default async function GenrePage({ params }: PageProps) {

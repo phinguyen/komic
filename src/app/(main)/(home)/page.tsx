@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import AllComic from "@/features/comic/components/all-comics";
 import FeaturedComics from "@/features/comic/components/featured-comics";
 import NewComics from "@/features/comic/components/new-comics";
 import GenreInline from "@/features/genre/components/genre-inline";
+
+export const metadata: Metadata = {
+	title: "Komic - Read Comics Online",
+	description: "Discover and read your favorite comics on Komic.",
+};
 
 export default function Home() {
 	return (

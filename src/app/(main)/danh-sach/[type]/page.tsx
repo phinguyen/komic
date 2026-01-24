@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import ListDetail from "@/features/comic/components/list-detail";
 
 interface PageProps {
@@ -8,10 +9,22 @@ interface PageProps {
 
 const titles = {
 	"truyen-moi": "New Comics",
-	"sap-ra-mat": "Upcoming",
-	"dang-phat-hanh": "Ongoing",
-	"hoan-thanh": "Finished",
+	"sap-ra-mat": "Upcoming Comics",
+	"dang-phat-hanh": "Ongoing Comics",
+	"hoan-thanh": "Finished Comics",
 };
+
+export async function generateMetadata({
+	params,
+}: PageProps): Promise<Metadata> {
+	const { type } = await params;
+	const title = titles[type] || "Comics";
+
+	return {
+		title: `${title}`,
+		description: `Explore ${title.toLowerCase()} on Komic.`,
+	};
+}
 
 export default async function ListPage({ params }: PageProps) {
 	const { type } = await params;
