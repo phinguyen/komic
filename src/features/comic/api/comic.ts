@@ -39,4 +39,16 @@ const fetchChapterDetail = async (chapterApiData: string) => {
 	return data;
 };
 
-export { fetchComicsByType, fetchComicDetail, fetchChapterDetail };
+const findComicsByName = async (name: string) => {
+	const { data } = await apiInstance.get<ComicResponse<ComicData>>(
+		`/tim-kiem?keyword=${name}`,
+	);
+	return data;
+};
+
+export {
+	fetchComicsByType,
+	fetchComicDetail,
+	fetchChapterDetail,
+	findComicsByName,
+};

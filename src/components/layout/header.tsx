@@ -9,6 +9,7 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from "@/components/ui/sheet";
+import { ComicSearch } from "@/features/comic/components/comic-search";
 
 const navigationItems = [
 	{ label: "Home", href: "/" },
@@ -44,7 +45,8 @@ const Header = () => {
 						</nav>
 					</div>
 
-					<div className="flex items-center gap-4 md:hidden">
+					<div className="flex items-center gap-4">
+						<ComicSearch />
 						<Sheet>
 							<SheetTrigger asChild>
 								<Button variant="ghost" size="icon-sm" className="md:hidden">

@@ -17,6 +17,15 @@ const changelogData = [
 		],
 	},
 	{
+		title: "Global Search Functionality",
+		date: "2026-01-24",
+		tasks: [
+			"Implement command-style search interface (Cmd+K)",
+			"Integrate debounced API searching by comic name",
+			"Add responsive search trigger to the global header",
+		],
+	},
+	{
 		title: "Theme Configuration",
 		date: "2026-01-24",
 		tasks: [
