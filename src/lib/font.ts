@@ -1,4 +1,4 @@
-import { Inter as SansFont } from "next/font/google";
+import { Unbounded as HeadingFont, Inter as SansFont } from "next/font/google";
 
 /**
  * @sans
@@ -17,7 +17,13 @@ const sans = SansFont({
  * @heading
  * @description Define here the heading font.
  */
-const heading = sans;
+const heading = HeadingFont({
+	subsets: ["latin"],
+	variable: "--font-heading",
+	fallback: ["system-ui", "Helvetica Neue", "Helvetica", "Arial"],
+	preload: true,
+	weight: ["900"],
+});
 
 // we export these fonts into the root layout
 export { heading, sans };

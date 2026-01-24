@@ -80,7 +80,7 @@ const GenreDetail = ({ slug }: GenreDetailProps) => {
 						page.data.items.map((comic) => (
 							<li
 								key={comic._id}
-								className="max-lg:nth-[2n+1]:line-y group lg:max-xl:nth-[3n+1]:line-y xl:nth-[4n+1]:line-y bg-gray-950/5 p-2 dark:bg-white/5"
+								className="max-lg:nth-[2n+1]:line-y group lg:max-xl:nth-[3n+1]:line-y xl:nth-[4n+1]:line-y"
 							>
 								<ComicCard comic={comic} />
 							</li>

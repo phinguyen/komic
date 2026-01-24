@@ -56,7 +56,7 @@ const FeaturedComics = ({
 					{comics.map((comic) => (
 						<li
 							key={comic._id}
-							className="max-lg:nth-[2n+1]:line-y lg:max-xl:nth-[3n+1]:line-y xl:nth-[4n+1]:line-y"
+							className="max-lg:nth-[2n+1]:line-y lg:max-xl:nth-[3n+1]:line-y xl:nth-[5n+1]:line-y"
 						>
 							<ComicCard comic={comic} />
 						</li>
