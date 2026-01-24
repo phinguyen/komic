@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AllComic from "@/features/comic/components/all-comics";
 import FeaturedComics from "@/features/comic/components/featured-comics";
-import NewComics from "@/features/comic/components/new-comics";
+import NewComicsCarousel from "@/features/comic/components/new-comics";
 import GenreInline from "@/features/genre/components/genre-inline";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function Home() {
 			<div className="col-start-1 row-span-full row-start-1 hidden border-x border-x-(--pattern-fg) bg-[repeating-linear-gradient(315deg,var(--pattern-fg)_0,var(--pattern-fg)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed [--pattern-fg:var(--color-black)]/5 md:block dark:[--pattern-fg:var(--color-white)]/10" />
 			<div className="grid gap-24 pb-24 text-gray-950 sm:gap-40 md:pb-40 dark:text-white">
 				<div className="min-w-0">
-					<NewComics />
+					<NewComicsCarousel />
 					<GenreInline />
 					<FeaturedComics
 						title="Upcoming"

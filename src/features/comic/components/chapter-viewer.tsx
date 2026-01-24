@@ -1,7 +1,13 @@
 "use client";
 
-import { ArrowLeftIcon, ArrowRightIcon, ListIcon } from "lucide-react";
+import {
+	ArrowLeftIcon,
+	ArrowRightIcon,
+	ArrowUpIcon,
+	ListIcon,
+} from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { Button } from "@/components/ui/button";
@@ -34,8 +40,22 @@ const ChapterViewer = ({
 	comicSlug,
 	chapters,
 }: ChapterViewerProps) => {
+	const router = useRouter();
 	const [showHeader, setShowHeader] = useState(true);
 	const [lastScrollY, setLastScrollY] = useState(0);
+
+	useEffect(() => {
+		const handleKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "ArrowLeft" && prevChapterName) {
+				router.push(`/comic/${comicSlug}/${prevChapterName}`);
+			} else if (e.key === "ArrowRight" && nextChapterName) {
+				router.push(`/comic/${comicSlug}/${nextChapterName}`);
+			}
+		};
+
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+	}, [prevChapterName, nextChapterName, comicSlug, router]);
 
 	useEffect(() => {
 		const handleScroll = () => {
@@ -187,6 +207,15 @@ const ChapterViewer = ({
 
 					<Button
 						variant="outline"
+						size="icon"
+						className="bg-transparent border-white/20 text-white hover:bg-white/10"
+						onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+					>
+						<ArrowUpIcon className="w-5 h-5" />
+					</Button>
+
+					<Button
+						variant="outline"
 						className="flex-1 bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white disabled:opacity-50"
 						disabled={!nextChapterName}
 						asChild={!!nextChapterName}
@@ -216,6 +245,7 @@ const ChapterImage = ({ src, index }: { src: string; index: number }) => {
 		>
 			{inView ? (
 				// eslint-disable-next-line @next/next/no-img-element
+				// biome-ignore lint/performance/noImgElement: dont know image domain
 				<img
 					src={src}
 					alt={`Page ${index + 1}`}

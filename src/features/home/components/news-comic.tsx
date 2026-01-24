@@ -57,7 +57,12 @@ const NewsComic = () => {
 					</div>
 					<ul className="grid grid-cols-2 gap-6 md:gap-6 lg:grid-cols-3 xl:grid-cols-4">
 						{Array.from({ length: 12 }).map((_, i) => (
-							<li key={`news-skeleton-${i}`}>
+							<li
+								key={`news-skeleton-${
+									// biome-ignore lint/suspicious/noArrayIndexKey: skeleton
+									i
+								}`}
+							>
 								<ComicCardSkeleton />
 							</li>
 						))}

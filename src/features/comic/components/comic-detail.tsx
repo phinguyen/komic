@@ -107,7 +107,7 @@ const ComicDetail = ({ slug }: ComicDetailProps) => {
 		<div className="relative max-w-full">
 			<BreadcrumbNavigation items={breadcrumbItems} className="my-6 px-4" />
 			<div className="grid gap-8 mt-10 md:grid-cols-[300px_1fr] px-4">
-				<div className="relative aspect-2/3 w-full overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800">
+				<div className="relative aspect-2/3 w-full overflow-hidden border rounded-xl bg-gray-100 dark:bg-gray-800">
 					<Image
 						src={`${process.env.NEXT_PUBLIC_THUMB_URL}/${comic.thumb_url}`}
 						alt={comic.name}
