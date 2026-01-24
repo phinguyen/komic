@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Komic 📚
 
-## Getting Started
+**Komic** is a high-performance, modern comic reader built with Next.js 15, Shadcn UI, and Tailwind CSS. It provides a seamless reading experience with a focus on speed, aesthetics, and accessibility.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **🚀 Performance-First**: Built on Next.js 15 with Turbopack and optimized for fast image loading.
+- **🔍 Global Search**: A powerful `Cmd+K` (or `Ctrl+K`) search palette to find comics instantly.
+- **📖 Intuitive Chapter Viewer**:
+  - Continuous vertical layout with lazy-loaded images.
+  - Full keyboard control: `ArrowLeft`/`ArrowRight` for navigation, `T` to go to top, `M` for the chapter menu, and `H` to return home.
+  - Floating navigation bars for distraction-free reading.
+- **🌓 Theme Switching**: Native support for Dark, Light, and System modes.
+- **📱 Fully Responsive**: Optimized for desktop, tablet, and mobile devices.
+- **🧭 Breadcrumb Navigation**: Never get lost with clear paths to genres and lists.
+- **🏎️ Skeleton Everything**: Smooth transitions with high-fidelity loading states.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **UI Components**: [Radix UI](https://www.radix-ui.com/) & [Shadcn UI](https://ui.shadcn.com/)
+- **Icons**: [Hugeicons](https://hugeicons.com/) & [Lucide](https://lucide.dev/)
+- **Data Fetching**: [TanStack Query (React Query)](https://tanstack.com/query)
+- **State Management**: React Hooks & Axios
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js 18+ 
+- Bun (recommended) or npm/pnpm
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1.  **Clone the repository**:
+    ```bash
+    git clone git@github.com:phinguyen/komic.git
+    cd komic
+    ```
 
-## Deploy on Vercel
+2.  **Install dependencies**:
+    ```bash
+    bun install
+    # or
+    npm install
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3.  **Setup Environment Variables**:
+    Copy `env.example` to `.env` and fill in your API endpoints:
+    ```bash
+    cp env.example .env
+    ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4.  **Run Development Server**:
+    ```bash
+    bun dev
+    # or
+    npm run dev
+    ```
+
+5.  **Build for Production**:
+    ```bash
+    bun run build
+    ```
+
+## 📜 License
+
+This project's source code is provided as is. Please refer to the repository for licensing information.
+
+---
+
+Built with ❤️ by [Phi Nguyen](https://github.com/phinguyen)
