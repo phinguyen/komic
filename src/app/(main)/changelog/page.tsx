@@ -13,6 +13,7 @@ const changelogData = [
 		tasks: [
 			"Add keyboard navigation (Left/Right arrows)",
 			"Add Scroll to Top button to footer navigation",
+			"Add more shortcuts: 'T' (top), 'M' (menu/drawer), 'H' (home/detail)",
 		],
 	},
 	{

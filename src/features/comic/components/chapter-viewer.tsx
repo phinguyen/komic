@@ -43,13 +43,28 @@ const ChapterViewer = ({
 	const router = useRouter();
 	const [showHeader, setShowHeader] = useState(true);
 	const [lastScrollY, setLastScrollY] = useState(0);
+	const [isChapterListOpen, setIsChapterListOpen] = useState(false);
 
 	useEffect(() => {
 		const handleKeyDown = (e: KeyboardEvent) => {
+			// Skip shortcuts if user is typing in an input (though none currently exist here)
+			if (
+				e.target instanceof HTMLInputElement ||
+				e.target instanceof HTMLTextAreaElement
+			) {
+				return;
+			}
+
 			if (e.key === "ArrowLeft" && prevChapterName) {
 				router.push(`/comic/${comicSlug}/${prevChapterName}`);
 			} else if (e.key === "ArrowRight" && nextChapterName) {
 				router.push(`/comic/${comicSlug}/${nextChapterName}`);
+			} else if (e.key.toLowerCase() === "t") {
+				window.scrollTo({ top: 0, behavior: "smooth" });
+			} else if (e.key.toLowerCase() === "m") {
+				setIsChapterListOpen((prev) => !prev);
+			} else if (e.key.toLowerCase() === "h") {
+				router.push(`/comic/${comicSlug}`);
 			}
 		};
 
@@ -98,7 +113,7 @@ const ChapterViewer = ({
 					</div>
 
 					<div className="flex items-center gap-2 shrink-0">
-						<Sheet>
+						<Sheet open={isChapterListOpen} onOpenChange={setIsChapterListOpen}>
 							<SheetTrigger asChild>
 								<Button
 									variant="ghost"
@@ -177,7 +192,7 @@ const ChapterViewer = ({
 					{images.map((src, index) => (
 						<ChapterImage
 							key={`${src}-${
-								// biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
+								// biome-ignore lint/suspicious/noArrayIndexKey: dont have key
 								index
 							}`}
 							src={src}
