@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import BlockHeader from "@/components/block-header";
+import { Skeleton } from "@/components/ui/skeleton";
 import { fetchGenres } from "../api/genre";
 
 const GenreInline = () => {
@@ -115,11 +116,18 @@ const GenreInline = () => {
 			<BlockHeader title="Genres" subtitle="Browse by genre" url="/the-loai/" />
 			<div className="relative isolate mt-4 overflow-x-auto">
 				<ul className="flex flex-row gap-4 p-4">
-					{isLoading && (
-						<li className="flex-1 border px-4 py-2 hover:bg-gray-950/2.5 dark:hover:bg-white/2.5 cursor-pointer">
-							Loading...
-						</li>
-					)}
+					{isLoading &&
+						Array.from({ length: 8 }).map((_, i) => (
+							<li
+								key={`genre-tag-skeleton-${
+									// biome-ignore lint/suspicious/noArrayIndexKey: skeleton
+									i
+								}`}
+								className="flex-1"
+							>
+								<Skeleton className="h-10 w-24 rounded-lg" />
+							</li>
+						))}
 					{data?.data.items.map((genre) => (
 						<li
 							key={genre._id}

@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BreadcrumbNavigation } from "@/components/layout/breadcrumb-navigation";
+import { Skeleton } from "@/components/ui/skeleton";
 import { fetchComicDetail } from "../api/comic";
 
 interface ComicDetailProps {
@@ -28,7 +29,56 @@ const ComicDetail = ({ slug }: ComicDetailProps) => {
 	}, [data]);
 
 	if (isLoading) {
-		return <div>Loading...</div>;
+		return (
+			<div className="relative max-w-full">
+				<div className="my-6 px-4">
+					<Skeleton className="h-6 w-48" />
+				</div>
+				<div className="grid gap-8 mt-10 md:grid-cols-[300px_1fr] px-4">
+					<Skeleton className="relative aspect-2/3 w-full rounded-xl" />
+					<div className="flex flex-col gap-4">
+						<div className="space-y-2">
+							<Skeleton className="h-10 w-3/4" />
+							<Skeleton className="h-6 w-1/2" />
+						</div>
+						<div className="space-y-2 mt-4">
+							<Skeleton className="h-4 w-full" />
+							<Skeleton className="h-4 w-full" />
+							<Skeleton className="h-4 w-2/3" />
+						</div>
+						<div className="flex gap-2 mt-4">
+							<Skeleton className="h-6 w-20 rounded-full" />
+							<Skeleton className="h-6 w-20 rounded-full" />
+							<Skeleton className="h-6 w-20 rounded-full" />
+						</div>
+						<div className="grid grid-cols-2 gap-4 mt-4 md:w-fit">
+							<div className="space-y-1">
+								<Skeleton className="h-3 w-12" />
+								<Skeleton className="h-4 w-20" />
+							</div>
+							<div className="space-y-1">
+								<Skeleton className="h-3 w-12" />
+								<Skeleton className="h-4 w-20" />
+							</div>
+						</div>
+					</div>
+				</div>
+				<div className="mt-12 px-4">
+					<Skeleton className="h-8 w-32 mb-6" />
+					<div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+						{Array.from({ length: 12 }).map((_, i) => (
+							<Skeleton
+								key={`chapter-skeleton-${
+									// biome-ignore lint/suspicious/noArrayIndexKey: skeleton
+									i
+								}`}
+								className="h-12 w-full rounded-lg"
+							/>
+						))}
+					</div>
+				</div>
+			</div>
+		);
 	}
 
 	if (error) {
