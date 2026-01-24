@@ -8,49 +8,68 @@ export const metadata: Metadata = {
 
 const changelogData = [
 	{
-		title: "Chapter Viewer Enhancements",
+		title: "Chapter Viewer",
 		date: "2026-01-24",
+		timestamp: 1737720000000,
 		tasks: [
-			"Add keyboard navigation (Left/Right arrows)",
-			"Add Scroll to Top button to footer navigation",
-			"Add more shortcuts: 'T' (top), 'M' (menu/drawer), 'H' (home/detail)",
+			"Create API functions for fetching chapter details",
+			"Create Chapter Viewer Page Component",
+			"Add navigation between chapters",
+			"Add chapter list button and drawer",
 		],
 	},
 	{
-		title: "Global Search Functionality",
+		title: "Global Layout Updates",
 		date: "2026-01-24",
+		timestamp: 1737720600000,
 		tasks: [
-			"Implement command-style search interface (Cmd+K)",
-			"Integrate debounced API searching by comic name",
-			"Add responsive search trigger to the global header",
+			"Create Header component",
+			"Create Footer component",
+			"Move standard pages to (main) group",
+			"Create src/app/(main)/layout.tsx",
+			"Move Chapter Viewer to separate group",
 		],
 	},
 	{
-		title: "Theme Configuration",
+		title: "Breadcrumbs",
 		date: "2026-01-24",
+		timestamp: 1737721200000,
 		tasks: [
-			"Change default theme to dark mode",
-			"Add theme switcher (Light/Dark/System) to footer",
+			"Install Breadcrumb UI component",
+			"Create Breadcrumb component for reuse",
+			"Add breadcrumbs to Comic Detail page",
+			"Add breadcrumbs to List pages",
 		],
 	},
 	{
-		title: "Copyright Disclaimer",
+		title: "All Genres Page",
 		date: "2026-01-24",
-		tasks: ["Create and integrate DisclaimerBlock on Home page"],
+		timestamp: 1737721800000,
+		tasks: [
+			"Create All Genres component",
+			"Create Genre Index page at /the-loai",
+		],
 	},
 	{
-		title: "Page Metadata",
+		title: "CSS Refinement",
 		date: "2026-01-24",
+		timestamp: 1737722400000,
+		tasks: ["Correct grid line utilities in globals.css"],
+	},
+	{
+		title: "Home Page & Comics Feature Updates",
+		date: "2026-01-24",
+		timestamp: 1737723000000,
 		tasks: [
-			"Add metadata to Home page",
-			"Add dynamic metadata to Comic Detail page",
-			"Add dynamic metadata to List pages",
-			"Add dynamic metadata to Genre Detail page",
+			"Create AllComics component",
+			"Create /comic/page.tsx",
+			"Update Home page layout",
 		],
 	},
 	{
 		title: "Loading Skeletons",
 		date: "2026-01-24",
+		timestamp: 1737723600000,
 		tasks: [
 			"Create Skeleton UI component",
 			"Implement skeleton for ComicCard",
@@ -61,59 +80,56 @@ const changelogData = [
 		],
 	},
 	{
-		title: "Home Page & Comics Feature Updates",
+		title: "Page Metadata",
 		date: "2026-01-24",
+		timestamp: 1737724200000,
 		tasks: [
-			"Create AllComics component",
-			"Create /comic/page.tsx",
-			"Update Home page layout",
+			"Add metadata to Home page",
+			"Add dynamic metadata to Comic Detail page",
+			"Add dynamic metadata to List pages",
+			"Add dynamic metadata to Genre Detail page",
 		],
 	},
 	{
-		title: "CSS Refinement",
+		title: "Copyright Disclaimer",
 		date: "2026-01-24",
-		tasks: ["Correct grid line utilities in globals.css"],
+		timestamp: 1737724800000,
+		tasks: ["Create and integrate DisclaimerBlock on Home page"],
 	},
 	{
-		title: "All Genres Page",
+		title: "Theme Configuration",
 		date: "2026-01-24",
+		timestamp: 1737725400000,
 		tasks: [
-			"Create All Genres component",
-			"Create Genre Index page at /the-loai",
+			"Change default theme to dark mode",
+			"Add theme switcher (Light/Dark/System) to footer",
 		],
 	},
 	{
-		title: "Breadcrumbs",
+		title: "Global Search Functionality",
 		date: "2026-01-24",
+		timestamp: 1737726000000,
 		tasks: [
-			"Install Breadcrumb UI component",
-			"Create Breadcrumb component for reuse",
-			"Add breadcrumbs to Comic Detail page",
-			"Add breadcrumbs to List pages",
+			"Implement command-style search interface (Cmd+K)",
+			"Integrate debounced API searching by comic name",
+			"Add responsive search trigger to the global header",
 		],
 	},
 	{
-		title: "Global Layout Updates",
+		title: "Chapter Viewer Enhancements",
 		date: "2026-01-24",
+		timestamp: 1737726600000,
 		tasks: [
-			"Create Header component",
-			"Create Footer component",
-			"Move standard pages to (main) group",
-			"Create src/app/(main)/layout.tsx",
-			"Move Chapter Viewer to separate group",
-		],
-	},
-	{
-		title: "Chapter Viewer",
-		date: "2026-01-24",
-		tasks: [
-			"Create API functions for fetching chapter details",
-			"Create Chapter Viewer Page Component",
-			"Add navigation between chapters",
-			"Add chapter list button and drawer",
+			"Add keyboard navigation (Left/Right arrows)",
+			"Add Scroll to Top button to footer navigation",
+			"Add more shortcuts: 'T' (top), 'M' (menu/drawer), 'H' (home/detail)",
 		],
 	},
 ];
+
+const sortedChangelog = [...changelogData].sort(
+	(a, b) => b.timestamp - a.timestamp,
+);
 
 export default function ChangelogPage() {
 	return (
@@ -138,7 +154,7 @@ export default function ChangelogPage() {
 					</div>
 
 					<div className="mt-16 space-y-20 px-4">
-						{changelogData.map((group) => (
+						{sortedChangelog.map((group) => (
 							<div key={group.title} className="relative group/item">
 								<div className="flex flex-col md:flex-row md:items-baseline gap-4 mb-6">
 									<h2 className="text-2xl font-bold">{group.title}</h2>

@@ -150,8 +150,10 @@
 		);
 	}
 
-	.dark .xl\:nth-\[4n\+1\]\:line-y:nth-child(5n + 1):before,
-	.dark .xl\:nth-\[4n\+1\]\:line-y:nth-child(5n + 1):after {
+	.dark .xl\:nth-\[5n\+1\]\:line-y:nth-child(5n + 1):before,
+	.dark .xl\:nth-\[5n\+1\]\:line-y:nth-child(5n + 1):after,
+	.dark .xl\:nth-\[4n\+1\]\:line-y:nth-child(4n + 1):before,
+	.dark .xl\:nth-\[4n\+1\]\:line-y:nth-child(4n + 1):after {
 		background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
 	}
 
