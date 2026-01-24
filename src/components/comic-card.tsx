@@ -9,7 +9,7 @@ interface ComicCardProps {
 
 const ComicCard = ({ comic }: ComicCardProps) => {
 	return (
-		<div className="flex flex-col h-full transition-colors hover:bg-gray-950/2.5 dark:hover:bg-white/2.5 rounded-xl p-2 relative group">
+		<div className="flex flex-col h-full transition-colors hover:bg-gray-950/2.5 dark:hover:bg-white/2.5 p-2 relative group">
 			<Link
 				href={`/comic/${comic.slug}`}
 				className="relative aspect-[1/1.5] w-full overflow-hidden rounded-xl bg-white outline outline-gray-950/5 dark:bg-gray-950 dark:outline-white/10 block"

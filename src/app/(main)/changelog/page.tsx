@@ -17,6 +17,14 @@ const changelogData = [
 		],
 	},
 	{
+		title: "Theme Configuration",
+		date: "2026-01-24",
+		tasks: [
+			"Change default theme to dark mode",
+			"Add theme switcher (Light/Dark/System) to footer",
+		],
+	},
+	{
 		title: "Copyright Disclaimer",
 		date: "2026-01-24",
 		tasks: ["Create and integrate DisclaimerBlock on Home page"],

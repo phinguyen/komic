@@ -52,7 +52,7 @@ const AllComic = () => {
 	return (
 		<div className="relative max-w-full">
 			<BlockHeader title="All Comics" subtitle="Collection" url={`/comic`} />
-			<div className="relative isolate mt-16 px-2 max-sm:px-4">
+			<div className="relative isolate mt-16">
 				<div className="pointer-events-none absolute inset-0 z-10 grid grid-cols-2 gap-6 max-md:gap-5 lg:grid-cols-3 xl:grid-cols-5">
 					<div className="border-r border-gray-950/5 dark:border-white/10" />
 					<div className="border-l border-gray-950/5 lg:border-x dark:border-white/10" />
