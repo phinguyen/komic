@@ -55,7 +55,7 @@ const ComicDetail = ({ slug }: ComicDetailProps) => {
 
 	return (
 		<div className="relative max-w-full">
-			<BreadcrumbNavigation items={breadcrumbItems} className="mb-6 px-4" />
+			<BreadcrumbNavigation items={breadcrumbItems} className="my-6 px-4" />
 			<div className="grid gap-8 mt-10 md:grid-cols-[300px_1fr] px-4">
 				<div className="relative aspect-2/3 w-full overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800">
 					<Image

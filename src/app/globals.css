@@ -124,3 +124,61 @@
 		@apply bg-background text-foreground overflow-x-hidden;
 	}
 }
+
+@layer utilities {
+	/* Grid Line Utilities */
+	.max-lg\:nth-\[2n\+1\]\:line-y,
+	.lg\:max-xl\:nth-\[3n\+1\]\:line-y,
+	.xl\:nth-\[4n\+1\]\:line-y {
+		position: relative;
+	}
+
+	.xl\:nth-\[4n\+1\]\:line-y:nth-child(5n + 1):before,
+	.xl\:nth-\[4n\+1\]\:line-y:nth-child(5n + 1):after {
+		content: '';
+		position: absolute;
+		width: 200vw;
+		height: 1px;
+		left: -100vw;
+		background-color: color-mix(
+			in oklab,
+			var(--color-gray-950) 5%,
+			transparent
+		);
+	}
+
+	.dark .xl\:nth-\[4n\+1\]\:line-y:nth-child(5n + 1):before,
+	.dark .xl\:nth-\[4n\+1\]\:line-y:nth-child(5n + 1):after {
+		background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+	}
+
+	/* Max-LG (2 columns) */
+	@media (max-width: 64rem) {
+		.max-lg\:nth-\[2n\+1\]\:line-y:nth-child(2n + 1)::before {
+			top: 0;
+		}
+		.max-lg\:nth-\[2n\+1\]\:line-y:nth-child(2n + 1)::after {
+			bottom: 0;
+		}
+	}
+
+	/* LG to XL (3 columns) */
+	@media (min-width: 64rem) and (max-width: 80rem) {
+		.lg\:max-xl\:nth-\[3n\+1\]\:line-y:nth-child(3n + 1)::before {
+			top: 0;
+		}
+		.lg\:max-xl\:nth-\[3n\+1\]\:line-y:nth-child(3n + 1)::after {
+			bottom: 0;
+		}
+	}
+
+	/* XL and up (4 columns) */
+	@media (min-width: 80rem) {
+		.xl\:nth-\[4n\+1\]\:line-y:nth-child(4n + 1)::before {
+			top: 0;
+		}
+		.xl\:nth-\[4n\+1\]\:line-y:nth-child(4n + 1)::after {
+			bottom: 0;
+		}
+	}
+}

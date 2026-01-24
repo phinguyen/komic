@@ -21,11 +21,11 @@ const ComicCard = ({ comic }: ComicCardProps) => {
 					width={230}
 					height={300}
 				/>
-				<div className="absolute top-2 left-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-sm">
+				<div className="absolute top-2 left-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded-full uppercase backdrop-blur-sm">
 					{comic.status}
 				</div>
 			</Link>
-			<div className="mt-3 flex flex-1 flex-col">
+			<div className="flex flex-1 flex-col p-2">
 				<Link href={`/comic/${comic.slug}`}>
 					<h2
 						className="text-sm font-semibold leading-6 line-clamp-2"
@@ -49,9 +49,9 @@ const ComicCard = ({ comic }: ComicCardProps) => {
 
 				<div className="mt-auto pt-3 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
 					<span className="font-medium text-primary truncate max-w-[50%]">
-						Latest chapter: {comic.chaptersLatest?.[0]?.chapter_name}
+						Chapter {comic.chaptersLatest?.[0]?.chapter_name}
 					</span>
-					<span>
+					<span className="truncate">
 						{comic.updatedAt &&
 							formatDistanceToNow(new Date(comic.updatedAt), {
 								addSuffix: true,
