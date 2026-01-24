@@ -125,6 +125,26 @@ const changelogData = [
 			"Add more shortcuts: 'T' (top), 'M' (menu/drawer), 'H' (home/detail)",
 		],
 	},
+	{
+		title: "PWA Enhancements",
+		date: "2026-01-24",
+		timestamp: 1737727200000,
+		tasks: [
+			"Integrate service worker for offline support",
+			"Enrich web manifest with shortcuts and metadata",
+			"Add mobile-specific meta tags for native feel",
+		],
+	},
+	{
+		title: "Dynamic OG Images",
+		date: "2026-01-24",
+		timestamp: 1737727800000,
+		tasks: [
+			"Implement content-aware social previews for comics",
+			"Leverage Next.js ImageResponse for static/dynamic visuals",
+			"Add automatic metadata linkage for social sharing",
+		],
+	},
 ];
 
 const sortedChangelog = [...changelogData].sort(

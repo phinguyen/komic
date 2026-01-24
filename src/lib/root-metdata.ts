@@ -25,7 +25,6 @@ export const generateRootMetadata = async (): Promise<Metadata> => {
 			statusBarStyle: "default",
 			capable: true,
 		},
-		themeColor: "#0a0a0a",
 		other: {
 			"csrf-token": csrfToken,
 		},
