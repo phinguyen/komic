@@ -6,6 +6,7 @@ import { formatDistanceToNow } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { BreadcrumbNavigation } from "@/components/layout/breadcrumb-navigation";
 import { fetchComicDetail } from "../api/comic";
 
 interface ComicDetailProps {
@@ -40,13 +41,22 @@ const ComicDetail = ({ slug }: ComicDetailProps) => {
 		return <div>Comic not found</div>;
 	}
 
+	const breadcrumbItems = [
+		{
+			label: comic.category[0]?.name || "Comics",
+			href: comic.category[0] ? `/the-loai/${comic.category[0].slug}` : "#",
+		},
+		{ label: comic.name },
+	];
+
 	const currentChapters =
 		comic.chapters?.find((c) => c.server_name === selectedServer)
 			?.server_data || [];
 
 	return (
 		<div className="relative max-w-full">
-			<div className="grid gap-8 md:grid-cols-[300px_1fr]">
+			<BreadcrumbNavigation items={breadcrumbItems} className="mb-6 px-4" />
+			<div className="grid gap-8 mt-10 md:grid-cols-[300px_1fr] px-4">
 				<div className="relative aspect-2/3 w-full overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800">
 					<Image
 						src={`${process.env.NEXT_PUBLIC_THUMB_URL}/${comic.thumb_url}`}
@@ -97,7 +107,7 @@ const ComicDetail = ({ slug }: ComicDetailProps) => {
 				</div>
 			</div>
 
-			<div className="mt-12">
+			<div className="mt-12 px-4">
 				<h2 className="text-2xl font-bold mb-6">Chapters</h2>
 
 				{comic.chapters && comic.chapters.length > 0 && (

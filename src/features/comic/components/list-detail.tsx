@@ -4,6 +4,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 import ComicCard from "@/components/comic-card";
+import { BreadcrumbNavigation } from "@/components/layout/breadcrumb-navigation";
 import { fetchComicsByType } from "../api/comic";
 
 interface ListDetailProps {
@@ -49,7 +50,8 @@ const ListDetail = ({ type, title }: ListDetailProps) => {
 
 	return (
 		<div className="relative max-w-full">
-			<h1>{title}</h1>
+			<BreadcrumbNavigation items={[{ label: title }]} className="mb-6 px-4" />
+			<h1 className="px-4">{title}</h1>
 			<div className="relative isolate mt-16">
 				<div className="pointer-events-none absolute inset-0 z-10 grid grid-cols-2 gap-10 max-md:gap-5 lg:grid-cols-3 xl:grid-cols-4">
 					<div className="border-r border-gray-950/5 dark:border-white/10" />

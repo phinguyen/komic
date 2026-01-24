@@ -3,7 +3,6 @@ import { RootProviders } from "@/components/providers";
 import { heading, sans } from "@/lib/font";
 import { cn } from "@/lib/utils";
 import "./globals.css";
-import Header from "@/components/layout/header";
 import { Toaster } from "@/components/ui/sonner";
 import { generateRootMetadata } from "@/lib/root-metdata";
 
@@ -18,7 +17,6 @@ export default async function RootLayout({
 		<html lang="en" className={className}>
 			<body>
 				<RootProviders theme={theme}>
-					<Header />
 					{children}
 					<Toaster />
 				</RootProviders>
