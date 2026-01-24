@@ -17,6 +17,11 @@ const changelogData = [
 		],
 	},
 	{
+		title: "Copyright Disclaimer",
+		date: "2026-01-24",
+		tasks: ["Create and integrate DisclaimerBlock on Home page"],
+	},
+	{
 		title: "Page Metadata",
 		date: "2026-01-24",
 		tasks: [
